@@ -439,10 +439,14 @@ def kernel_build(
           `base_kernel` does not affect the value of `trim_nonlisted_kmi` of this `kernel_build()`.
           This may change in the future.
 
-        kmi_symbol_list_strict_mode: If `True`, add a build-time check between
-          `[kmi_symbol_list] + additional_kmi_symbol_lists`
-          and the KMI resulting from the build, to ensure
-          they match 1-1.
+        kmi_symbol_list_strict_mode: If `True`, add a build-time check
+          ensuring every symbol in the combined KMI symbol list
+          (`kmi_symbol_list`, `additional_kmi_symbol_lists`, and
+          `--user_kmi_symbol_lists`) is exported in `Module.symvers` by
+          `vmlinux` or an in-tree module. This is a one-sided subset check
+          (listed symbols must be exported): extra symbols retained for
+          in-tree GKI modules (or present on untrimmed builds) are
+          permitted.
         collect_unstripped_modules: If `True`, provide all unstripped in-tree
           modules (required for ABI extraction via [`kernel_abi()`](#kernel_abi),
           independently of whether `abi_definition_stg` is set).

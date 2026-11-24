@@ -14,19 +14,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-"""Verify every symbol in symbol list is exported in ksymtab.
+"""Verify every symbol in the KMI symbol list is exported in ksymtab.
 
-Verifies that all symbols specified in the vendor symbol list,
-which is supplied using the --raw-kmi-symbol-list argument,
-are included in the generated ksymtab. The ksymtab is produced
-using the --symvers-file argument and a list of objects, specified
-with the --objects argument (with vmlinux set as the default),
-which are considered for generating the ksymtab.
+Verifies that all symbols specified in the combined KMI symbol list
+(--raw-kmi-symbol-list) are exported in the generated Module.symvers
+(--symvers-file) by one of the objects listed in --objects (defaulting
+to vmlinux).
 
-Conducting this validation during the build time provides an early
-warning of a possible runtime failure. This step guarantees that
-the vendor (unsigned) module does not use any symbols that are not
-included in the KMI symbol list.
+This is a one-sided subset check (listed <= exported): with GKI modules,
+even a trimmed build retains additional internal symbols imported by
+in-tree modules (and `.no_trim_symbol` entries), so the two sets are not
+expected to match 1-1. Running this validation at build time catches
+stale or missing symbol list entries that could cause unsigned module
+loading to fail at runtime; checking that unsigned modules only import
+listed symbols is performed separately by
+check_buildtime_symbol_protection.py.
 """
 
 import argparse
