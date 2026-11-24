@@ -882,7 +882,7 @@ def _kernel_module_impl(ctx):
             transitive_files = transitive_files,
         ),
         KernelUnstrippedModulesInfo(
-            directories = depset([unstripped_dir], order = "postorder"),
+            directories = depset([unstripped_dir] if unstripped_dir else [], order = "postorder"),
         ),
         module_symvers_info,
         ddk_headers_info,
