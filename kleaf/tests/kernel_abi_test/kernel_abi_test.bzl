@@ -186,7 +186,10 @@ def kernel_abi_test(name):
     failure_test(
         name = name + "_extract_only_update_fail_test",
         target_under_test = extract_only_abi + "_update",
-        error_message_substrs = ["and other ABI targets are not setup"],
+        error_message_substrs = [
+            "and other ABI targets are not set up",
+            "`abi_definition_stg` is set",
+        ],
     )
     tests.append(name + "_extract_only_update_fail_test")
     for suffix, expected in (
@@ -246,7 +249,10 @@ def kernel_abi_test(name):
     failure_test(
         name = name + "_symbols_only_update_fail_test",
         target_under_test = symbols_only_abi + "_update",
-        error_message_substrs = ["and other ABI targets are not setup"],
+        error_message_substrs = [
+            "and other ABI targets are not set up",
+            "`abi_definition_stg` is set",
+        ],
     )
     tests.append(name + "_symbols_only_update_fail_test")
     for suffix, expected in (
