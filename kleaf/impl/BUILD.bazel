@@ -181,6 +181,7 @@ filegroup(
 bool_setting(
     name = "preserve_cmd",
     build_setting_default = False,
+    scope = "target",
     # All kernel_* from different packages can see this
     visibility = ["//visibility:public"],
 )
@@ -189,6 +190,7 @@ bool_setting(
 bool_flag(
     name = "force_disable_trim",
     build_setting_default = False,
+    scope = "target",
     # All kernel_* from different packages can see this
     visibility = ["//visibility:public"],
 )
@@ -207,6 +209,7 @@ config_setting(
 bool_setting(
     name = "force_add_vmlinux",
     build_setting_default = False,
+    scope = "target",
     # All kernel_* from different packages can see this
     visibility = ["//visibility:public"],
 )
@@ -215,6 +218,7 @@ bool_setting(
 bool_setting(
     name = "force_ignore_base_kernel",
     build_setting_default = False,
+    scope = "target",
     # All kernel_* from different packages can see this
     visibility = ["//visibility:public"],
 )
