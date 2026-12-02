@@ -14,14 +14,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This script is used as a test after
-#  `tools/bazel //common:kernel_aarch64_abi_dist``
+# This script is used as a test after running
+# `tools/bazel run //common:kernel_aarch64_abi_dist`
 # to check if the build reported ABI differences. It exits with non-zero error
 # code if ABI report file is missing or when it is not empty.
 
 # Example:
 #   tools/bazel run //common:kernel_aarch64_abi_dist
-#   build/kernel/abi_compliance.sh out_abi/kernel_aarch64/dist
+#   build/kernel/abi_compliance.sh out_abi/kernel_aarch64_abi_dist/dist
 
 exit_code=0
 for dist_dir in "$@"
