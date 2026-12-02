@@ -17,8 +17,14 @@
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts", "unittest")
 load("//build/kernel/kleaf/impl:abi/get_src_kmi_symbol_list.bzl", "get_src_kmi_symbol_list")
 load("//build/kernel/kleaf/impl:abi/kernel_abi.bzl", "kernel_abi")
-load("//build/kernel/kleaf/impl:common_providers.bzl", "KernelBuildAbiInfo")
+load(
+    "//build/kernel/kleaf/impl:common_providers.bzl",
+    "KernelBuildAbiInfo",
+    "KernelUnstrippedModulesInfo",
+)
 load("//build/kernel/kleaf/impl:kernel_build.bzl", "kernel_build")
+load("//build/kernel/kleaf/impl:kernel_module.bzl", "kernel_module")
+load("//build/kernel/kleaf/impl:kernel_unstripped_modules_archive.bzl", "kernel_unstripped_modules_archive")
 load("//build/kernel/kleaf/tests:failure_test.bzl", "failure_test")
 load("//build/kernel/kleaf/tests:test_utils.bzl", "test_utils")
 
@@ -129,6 +135,22 @@ _nodiff_update_test = analysistest.make(
     attrs = {
         "expect_strict_mode_check": attr.bool(mandatory = True),
     },
+)
+
+def _empty_unstripped_dirs_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target = analysistest.target_under_test(env)
+    dirs = target[KernelUnstrippedModulesInfo].directories.to_list()
+    asserts.equals(
+        env,
+        [],
+        dirs,
+        "expected empty KernelUnstrippedModulesInfo.directories for {}".format(target.label),
+    )
+    return analysistest.end(env)
+
+_empty_unstripped_dirs_test = analysistest.make(
+    impl = _empty_unstripped_dirs_test_impl,
 )
 
 def _analyse_ok_test_impl(ctx):
@@ -516,6 +538,42 @@ def kernel_abi_test(name):
         error_message_substrs = ["does not specify kmi_symbol_list"],
     )
     tests.append(name + "_missing_src_kmi_symbol_list_fail_test")
+
+    # Defensive check: kernel_module against collect_unstripped_modules = False
+    # provides an empty KernelUnstrippedModulesInfo depset (not depset([None])).
+    no_unstripped_build = name + "_no_unstripped_build"
+    no_unstripped_mod = name + "_no_unstripped_module"
+    no_unstripped_archive = name + "_no_unstripped_archive"
+    kernel_build(
+        name = no_unstripped_build,
+        srcs = [],
+        outs = ["vmlinux"],
+        collect_unstripped_modules = False,
+        make_goals = [],
+        pahole = "//build/kernel/kleaf/tests:fake_pahole",
+        tags = ["manual"],
+    )
+    kernel_module(
+        name = no_unstripped_mod,
+        kernel_build = no_unstripped_build,
+        tags = ["manual"],
+    )
+    kernel_unstripped_modules_archive(
+        name = no_unstripped_archive,
+        kernel_build = no_unstripped_build,
+        kernel_modules = [no_unstripped_mod],
+        tags = ["manual"],
+    )
+    _empty_unstripped_dirs_test(
+        name = name + "_no_unstripped_module_empty_dirs_test",
+        target_under_test = no_unstripped_mod,
+    )
+    tests.append(name + "_no_unstripped_module_empty_dirs_test")
+    _analyse_ok_test(
+        name = name + "_no_unstripped_archive_analyse_test",
+        target_under_test = no_unstripped_archive,
+    )
+    tests.append(name + "_no_unstripped_archive_analyse_test")
 
     native.test_suite(
         name = name,
