@@ -48,7 +48,7 @@ def _kmi_symbol_list_impl(ctx):
         inputs = depset(inputs, transitive = transitive_inputs),
         outputs = [out_file],
         tools = depset(tools, transitive = transitive_tools),
-        progress_message = "Creating abi_symbollist and report %{label}",
+        progress_message = "Creating abi_symbollist %{label}",
         command = command,
     )
 

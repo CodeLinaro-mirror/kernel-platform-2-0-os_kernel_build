@@ -116,7 +116,7 @@ def main():
   parser.add_argument(
       '--out-dir',
       required=True,
-      help='where to put the combined symbol list and report',
+      help='where to put the combined symbol list',
   )
   parser.add_argument(
       '--out-file', required=True, help='combined symbol list file name'
