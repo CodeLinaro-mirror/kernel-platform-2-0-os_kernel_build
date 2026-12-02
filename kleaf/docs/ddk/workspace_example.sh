@@ -21,7 +21,7 @@ function setup_remote_git_server() {
 <?xml version="1.0" ?>
 <manifest>
     <remote name="local" fetch="$GIT_REMOTE_URL_BASE" review="$GIT_REMOTE_URL_BASE" />
-    <project path="$DEVICE_CODE_RELPATH" name="mydevice" remote="local" revision="main">
+    <project path="$DEVICE_CODE_RELPATH" name="mydevice" remote="local" revision="main-kernel">
         <!-- TODO: Add <linkfile> to top-level files -->
     </project>
 </manifest>
@@ -50,7 +50,7 @@ repo sync -c
 # Call init.py to setup the repository properly.
 # This runs `repo sync` for you. To skip that and run `repo sync` yourself,
 # use --nosync.
-curl https://android.googlesource.com/kernel/build/bootstrap/+/refs/heads/main/init.py?format=TEXT | base64 --decode | python3 - \
+curl https://android.googlesource.com/kernel/build/bootstrap/+/refs/heads/main-kernel/init.py?format=TEXT | base64 --decode | python3 - \
     --branch aosp_kernel-common-android15-6.6 \
     --ddk_workspace $(realpath .) \
     --kleaf_repo $(realpath .)/external/kleaf \
