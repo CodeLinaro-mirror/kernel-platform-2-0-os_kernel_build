@@ -393,6 +393,7 @@ For an external [`kernel_module()`](kernel.md#kernel_module):
 - Includes the unstripped external modules directory when the `kernel_build`
   sets `collect_unstripped_modules = True` or the module collects unstripped
   outputs internally (for example, [`ddk_module()`](kernel.md#ddk_module)).
+- Otherwise, this depset is empty.
 """,
     },
 )
