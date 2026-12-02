@@ -302,9 +302,10 @@ own defconfig fragments to avoid fragmentation in the ecosystem (pun intended).
 *   `--rust` / `--norust`
 *   `--rust_ashmem` / `--norust_ashmem`
 
-**NOTE**: w.r.t. to KMI, the following flags will disable both `TRIM_UNUSED_KSYMS`
-(by not setting it) and `MODULE_SIG_PROTECT`(by explicitly turning it off):
-(`--notrim`, `--debug`, `--gcov`, `--kcov`, `--k*san`, `--kgdb`, `--gdb`).
+**NOTE**: w.r.t. KMI, the following flags disable both `TRIM_UNUSED_KSYMS`
+(by not setting it) and `MODULE_SIG_PROTECT` (by clearing
+`MODULE_SIG_PROTECT_LIST` to `""`):
+(`--notrim`, `--debug`, `--gcov`, `--kcov`, `--k*san`, `--kgdb`, `--gdb`, `--livepatch`).
 
 #### User-defined flags
 
