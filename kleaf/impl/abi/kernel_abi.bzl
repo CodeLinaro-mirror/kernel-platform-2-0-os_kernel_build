@@ -242,9 +242,10 @@ def _not_define_abi_targets(
 
     fail_rule(
         name = name + "_update",
-        message = "{} and other ABI targets are not setup.\n".format(
+        message = "{} and other ABI targets are not set up ".format(
                       name + "_update",
                   ) +
+                  "(ensure `define_abi_targets` is True and `abi_definition_stg` is set).\n" +
                   "See kleaf/docs/abi.md for more information.",
         **kwargs
     )
