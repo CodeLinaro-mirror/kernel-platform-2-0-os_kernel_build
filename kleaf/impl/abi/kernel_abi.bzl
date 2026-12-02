@@ -53,7 +53,6 @@ def kernel_abi(
         module_grouping = None,
         abi_definition_stg = None,
         kmi_enforced = None,
-        unstripped_modules_archive = None,
         kmi_symbol_list_add_only = None,
         kernel_modules_exclude_list = None,
         enable_add_vmlinux = None,
@@ -127,8 +126,6 @@ def kernel_abi(
       kmi_enforced: This is an indicative option to signal that KMI is enforced.
         If set to `True`, KMI checking tools respects it and
         reacts to it by failing if KMI differences are detected.
-      unstripped_modules_archive: A [`kernel_unstripped_modules_archive`](#kernel_unstripped_modules_archive)
-        which name is specified in `abi.prop`. DEPRECATED.
       kmi_symbol_list_add_only: If unspecified or `None`, it is `False` by
         default. If `True`,
         then any symbols in the symbol list that would have been
@@ -169,12 +166,6 @@ def kernel_abi(
                     native.package_relative_label(name),
                     attr_name,
                 ))
-
-    if unstripped_modules_archive != None:
-        # buildifier: disable=print
-        print("WARNING: unstripped_modules_archive is DEPRECATED, and" +
-              " will be REMOVED in the future, consider removing it" +
-              " from {}".format(name))
 
     private_kwargs = kwargs | {
         "visibility": ["//visibility:private"],
