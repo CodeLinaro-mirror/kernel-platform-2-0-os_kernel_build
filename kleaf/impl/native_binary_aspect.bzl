@@ -33,7 +33,7 @@ def _native_binary_aspect_impl(target, ctx):
     if ctx.rule.kind != "native_binary":
         return []
     if ctx.rule.attr.env:
-        fail("{}: native_binary(env=) not yet supported in hermetic tools", target.label)
+        fail("{}: native_binary(env=) not yet supported in hermetic tools".format(target.label))
 
     this_data = depset(
         transitive = [target.files for target in ctx.rule.attr.data] +
@@ -62,7 +62,7 @@ def _native_binary_aspect_impl(target, ctx):
     # Otherwise, expect that src is a single file and use it as the executable.
     files = ctx.rule.attr.src[DefaultInfo].files.to_list()
     if not len(files) == 1:
-        fail("{}: native_binary(src=) has multiple files, which is not supported", target.label)
+        fail("{}: native_binary(src=) has multiple files, which is not supported".format(target.label))
 
     return NativeBinaryAspectInfo(
         executable = files[0],
