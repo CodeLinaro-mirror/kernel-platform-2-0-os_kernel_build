@@ -82,6 +82,7 @@ string_flag(
 bool_flag(
     name = "kbuild_symtypes",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -89,6 +90,7 @@ bool_flag(
 bool_flag(
     name = "kasan",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -111,6 +113,7 @@ config_setting(
 bool_flag(
     name = "kasan_sw_tags",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -133,6 +136,7 @@ config_setting(
 bool_flag(
     name = "kasan_generic",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -177,6 +181,7 @@ selects.config_setting_group(
 bool_flag(
     name = "kcsan",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -206,6 +211,7 @@ bool_flag(
 bool_flag(
     name = "gcov",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
     warn_message = "Use --gcov_mode=profile_all instead.",
 )
@@ -218,6 +224,7 @@ bool_flag(
 string_flag(
     name = "gcov_mode",
     build_setting_default = "default",
+    scope = "target",
     values = [
         "default",
         "enabled",
@@ -345,6 +352,7 @@ label_flag(
 string_flag(
     name = "btf_debug_info",
     build_setting_default = "default",
+    scope = "target",
     values = [
         "default",  # don't change generation of BTF debug information
         "enable",
@@ -485,6 +493,7 @@ bool_flag(
 bool_flag(
     name = "debug",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -523,6 +532,7 @@ bool_flag(
 bool_flag(
     name = "debug_modpost_warn",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -659,6 +669,7 @@ config_setting(
 bool_flag(
     name = "kgdb",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -687,6 +698,7 @@ bool_flag(
     name = "optimize_ddk_config_actions",
     build_setting_default = True,
     error_message = "--nooptimize_ddk_config_actions is no longer supported",
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -707,6 +719,7 @@ string_flag(
 bool_flag(
     name = "config_local",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
@@ -786,6 +799,7 @@ bool_flag(
 bool_flag(
     name = "build_compile_commands",
     build_setting_default = False,
+    scope = "target",
     visibility = ["//visibility:public"],
 )
 
