@@ -25,6 +25,13 @@ load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
 visibility("//build/kernel/kleaf/...")
 
+# TODO(b/592984525): Switch default to "target" when updating bazel_skylib
+# (1.9.1+) and explicitly marking exec-consumed flags as "universal".
+_SCOPE_ATTR = attr.string(
+    doc = "The scope indicates where a flag can propagate to",
+    default = "universal",
+)
+
 def _bool_flag_impl(ctx):
     if ctx.attr.build_setting_default != ctx.build_setting_value:
         if ctx.attr.error_message:
@@ -51,6 +58,7 @@ _bool_flag = rule(
     attrs = {
         "error_message": attr.string(),
         "warn_message": attr.string(),
+        "scope": _SCOPE_ATTR,
     },
 )
 
@@ -107,5 +115,6 @@ string_flag = rule(
         "warn_message": attr.string(),
         "values": attr.string_list(),
         "deprecated_values": attr.string_list(),
+        "scope": _SCOPE_ATTR,
     },
 )
